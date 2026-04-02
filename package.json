@@ -1,0 +1,51 @@
+{
+  "name": "soundcloud-desktop",
+  "version": "1.0.1",
+  "description": "Desktop wrapper for SoundCloud",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "icons": "node scripts/make-icon.js",
+    "icon:png": "node scripts/png-to-app-icon.js",
+    "dist": "electron-builder --win",
+    "release": "npm run dist && node scripts/make-release-folder.js",
+    "release:pack": "node scripts/make-release-folder.js"
+  },
+  "build": {
+    "appId": "com.local.soundcloud.desktop",
+    "productName": "SoundCloud",
+    "afterPack": "./scripts/after-pack.js",
+    "extraResources": [
+      {
+        "from": "installer-resources/icon.ico",
+        "to": "app.ico"
+      }
+    ],
+    "directories": {
+      "output": "dist",
+      "buildResources": "installer-resources"
+    },
+    "win": {
+      "target": [
+        "nsis"
+      ],
+      "icon": "icon.ico",
+      "executableName": "SoundCloud",
+      "signAndEditExecutable": false
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "SoundCloud"
+    }
+  },
+  "devDependencies": {
+    "electron": "^33.3.0",
+    "electron-builder": "^25.1.8",
+    "rcedit": "^5.0.2",
+    "png-to-ico": "^2.1.8",
+    "sharp": "^0.33.5"
+  }
+}

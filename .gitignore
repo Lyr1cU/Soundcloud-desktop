@@ -1,0 +1,26 @@
+node_modules/
+dist/
+release/
+build/
+
+# Local / release archives (do not publish binaries via git)
+*.rar
+*.zip
+*.7z
+
+*.log
+.DS_Store
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+
+# Secrets & local env (if you add them later)
+.env
+.env.*
+!.env.example
+
+# Editors & OS
+.idea/
+.vscode/
+*.swp
+*.tmp
